@@ -14,8 +14,12 @@
 
 | Responsibilities | Collaborators |
 |-----------------|---------------|
-| Create and manage events; set registration period and capacity; upload and update event posters; manage entrant lists (waiting, invited, cancelled); send notifications to entrants; perform lottery draw and replacements | Event, NotificationManager, WaitingListManager, QRManager |
-| Create and manage events; set registration period and capacity; upload and update event posters; manage entrant lists (waiting, invited, cancelled); send notifications to entrants; perform lottery draw and replacements | Event, NotificationManager, WaitingListManager, QRManager |
+| Create and manage events | Event, NotificationManager, WaitingListManager, QRManager |
+| Set registration period and capacity | Event, NotificationManager, WaitingListManager, QRManager |
+| Upload and update event posters | Event, NotificationManager, WaitingListManager, QRManager |
+| Manage entrant lists (waiting, invited, cancelled) | Event, NotificationManager, WaitingListManager, QRManager |
+| Send notifications to entrants | Event, NotificationManager, WaitingListManager, QRManager |
+| Perform lottery draw and replacements | Event, NotificationManager, WaitingListManager, QRManager |
 
 ## Administrator
 
