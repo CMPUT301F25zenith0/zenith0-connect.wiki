@@ -80,3 +80,14 @@
 | Resolve scanned QR to event details (deep link) | Event |
 
 ---
+## LotterySystem
+| Responsibilities | Collaborators |
+| --- | --- |
+| Randomly select entrants from waiting list | WaitingListManager |
+| Create invitations for selected entrants | Invitation |
+| Run replacement draws when declined/cancelled | Invitation |
+| Provide lottery policy/criteria text | Event |
+| Record draw results in logs | AuditLogger |
+
+---
+
