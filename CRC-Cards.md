@@ -24,16 +24,17 @@
 
 
 ## Organizer
-
 | Responsibilities | Collaborators |
-|-----------------|---------------|
-| Create and manage events | Event, NotificationManager, WaitingListManager, QRManager |
-| Set registration period and capacity | Event, NotificationManager, WaitingListManager, QRManager |
-| Upload and update event posters | Event, NotificationManager, WaitingListManager, QRManager |
-| Manage entrant lists (waiting, invited, cancelled) | Event, NotificationManager, WaitingListManager, QRManager |
-| Send notifications to entrants | Event, NotificationManager, WaitingListManager, QRManager |
-| Perform lottery draw and replacements | Event, NotificationManager, WaitingListManager, QRManager |
+| --- | --- |
+| Create and manage events | Event, QRManager |
+| Set registration period and capacity | Event |
+| Upload and update event posters | ImageService |
+| Manage entrant lists (waiting, invited, cancelled) | WaitingListManager, Invitation |
+| Trigger lottery draws and replacements (not perform directly) | LotterySystem |
+| Send notifications to entrants | NotificationManager |
+| Export final list of participants  | CSVExporter |
 
+---
 ## Administrator
 
 | Responsibilities | Collaborators |
