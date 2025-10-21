@@ -22,8 +22,8 @@ This page outlines the individual contributions made by each team member and lin
 **Role:**  _Backend Developer / DevOps_
 
 **Contributions:**
-- 
-- 
+- Created and finalized CRC cards
+- Designed the final UI in figma using the chosen color palette
 - 
 
 ---
