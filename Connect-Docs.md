@@ -27,7 +27,7 @@
 | Section | Description |
 |----------|-------------|
 | [🛠 Setup Guide] | Installation, dependencies, and local run instructions |
-| [🎨 UI Design](UI-design) | Screens, color palettes, and navigation flow |
+| [🎨 UI Design](ui-main) | Screens, color palettes, and navigation flow |
 | [⚙️ Architecture](/docs/architecture/architecture-main.md) | Backend design, database schema, and flow |
 | [📱 API Reference] | Endpoints, request/response examples |
 | [💡 Feature Roadmap] | Upcoming releases and improvements |
