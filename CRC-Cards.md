@@ -73,3 +73,10 @@
 | Log notification history | AuditLogger |
 
 ---
+## QRManager
+| Responsibilities | Collaborators |
+| --- | --- |
+| Generate QR code and token for event | Event, Organizer |
+| Resolve scanned QR to event details (deep link) | Event |
+
+---
