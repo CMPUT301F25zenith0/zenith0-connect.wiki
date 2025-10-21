@@ -45,58 +45,11 @@
 
 ---
 ## WaitingListManager
-
 | Responsibilities | Collaborators |
-|-----------------|---------------|
-| Add or remove entrants from waiting lists | Event, Entrant, Organizer, NotificationManager |
-| Track waiting list counts per event | Event, Entrant, Organizer, NotificationManager |
-| Handle replacement draws when entrants decline | Event, Entrant, Organizer, NotificationManager |
-|Interface with lottery selection system | Event, Entrant, Organizer, NotificationManager |
+| --- | --- |
+| Add or remove entrants from waiting lists | Event, Entrant |
+| Track waiting list counts per event | Event |
+| Enforce event rules (registration open, waitlist limit) | Event |
+| Provide entrants to the lottery system for selection | LotterySystem |
 
-## ProfileManager
-
-| Responsibilities | Collaborators |
-|-----------------|---------------|
-| Handle onboarding and profile updates | Entrant, Organizer, Administrator |
-| Store entrant and organizer personal info | Entrant, Organizer, Administrator |
-| Delete profiles and related data when requested | Entrant, Organizer, Administrator |
-| Interface with admin for account removals | Entrant, Organizer, Administrator |
-
-## NotificationManager
-
-| Responsibilities | Collaborators |
-|-----------------|---------------|
-| Send push/email notifications to entrants and organizers | Entrant, Organizer, Administrator |
-| Handle opt-in/opt-out preferences| Entrant, Organizer, Administrator |
-| Log notification history for admin review | Entrant, Organizer, Administrator |
-
-## QRManager
-
-| Responsibilities | Collaborators |
-|-----------------|---------------|
-| Generate and store QR codes for event promotion | Event, Organizer |
-| Enable deep linking to event detail pages via scan | Event, Organizer |
-
-## LotterySystem
-
-| Responsibilities | Collaborators |
-|-----------------|---------------|
-| Randomly select entrants from waiting lists | WaitingListManager, NotificationManager, Event |
-| Manage re-selection if users decline or fail to respond | WaitingListManager, NotificationManager, Event |
-| Apply event-specific lottery rules | WaitingListManager, NotificationManager, Event |
-
-
-## GeoLocationService
-
-| Responsibilities | Collaborators |
-|-----------------|---------------|
-| Track entrant geolocation during event sign-up | Entrant, Organizer, Event |
-| Provide map-based view for organizers | Entrant, Organizer, Event |
-| Allow organizers to enable/disable location tracking | Entrant, Organizer, Event |
-
-## AuditLogger
-
-| Responsibilities | Collaborators |
-|-----------------|---------------|
-| Record all system-level actions (notifications, deletions, etc.) | Administrator, NotificationManager, ProfileManager |
-| Allow admins to view activity history | Administrator, NotificationManager, ProfileManager |
+---
