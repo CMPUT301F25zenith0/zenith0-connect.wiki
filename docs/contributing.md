@@ -72,7 +72,7 @@ This page outlines the individual contributions made by each team member and lin
 
 | Document | Description |
 |-----------|-------------|
-| [📝 Meetings ](meetings.md) | Regular meetings to go over project details, and update status |
+| [📝 Meetings ](meetings) | Regular meetings to go over project details, and update status |
 | [🧾 Development Log] | Summary of daily or weekly progress |
 | [📊 Presentation & Report Materials] | Slides, summary reports, and presentation details |
 
