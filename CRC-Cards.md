@@ -53,3 +53,14 @@
 | Provide entrants to the lottery system for selection | LotterySystem |
 
 ---
+## ProfileManager
+| Responsibilities | Collaborators |
+| --- | --- |
+| Handle onboarding and profile updates | Entrant, Organizer, Administrator |
+| Store entrant, organizer, and admin personal info | Entrant, Organizer, Administrator |
+| Delete profiles and related data on request | Entrant, Administrator |
+| Manage device-based identity (create/verify device ID) | DeviceIdAuth |
+| Support admin-initiated account removals | Administrator |
+
+---
+
