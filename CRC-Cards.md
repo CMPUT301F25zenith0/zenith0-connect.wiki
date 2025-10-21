@@ -13,10 +13,15 @@
 
 
 ## Entrant
-
 | Responsibilities | Collaborators |
-|-----------------|---------------|
-| Maintain personal information, ability to join/unjoin waiting lists, update profile, receive notifications | Event, ProfileManager, NotificationManager, WaitingListManager |
+| --- | --- |
+| Maintain personal information (profile data) | ProfileManager |
+| Join/unjoin waiting lists | WaitingListManager, Event |
+| Receive and respond to notifications (accept/decline invitations) | NotificationManager, Invitation |
+| View event history (past registrations and outcomes) | ProfileManager |
+
+---
+
 
 ## Organizer
 
