@@ -19,7 +19,7 @@ This page outlines the individual contributions made by each team member and lin
 ---
 
 ### 2. Sai Vashnavi Jattu
-**Role:**  _Backend Developer / DevOps_
+**Role:**  _Backend Developer/ UI Designer / DevOps_
 
 **Contributions:**
 - Created and finalized CRC cards
