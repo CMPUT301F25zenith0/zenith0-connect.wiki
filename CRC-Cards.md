@@ -134,3 +134,17 @@
 
 ---
 
+## DeviceIdAuth
+| Responsibilities | Collaborators |
+| --- | --- |
+| Identify entrant by device (no username/password) | Entrant, ProfileManager |
+| Prevent duplicate joins by same device for event | WaitingListManager |
+
+---
+
+## ImageService
+| Responsibilities | Collaborators |
+| --- | --- |
+| Upload and update event poster image | Organizer, Event |
+| Remove images when required | Administrator |
+| Provide poster URL/reference to Event | Event |
