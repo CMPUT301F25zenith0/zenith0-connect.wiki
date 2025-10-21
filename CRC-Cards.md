@@ -35,15 +35,20 @@
 | Export final list of participants  | CSVExporter |
 
 ---
-## Administrator
+## Administrator Card
+
+
 | Responsibilities | Collaborators |
 | --- | --- |
-| Add or remove entrants from waiting lists | Event, Entrant |
-| Track waiting list counts per event | Event |
-| Enforce event rules (registration open, waitlist limit) | Event |
-| Provide entrants to the lottery system for selection | LotterySystem |
+| Manage and moderate events, users, and organizers | Event, ProfileManager |
+| Remove inappropriate content (events, posters, profiles) | ImageService, ProfileManager |
+| Review logs of notifications and activities | AuditLogger |
+| Browse events, profiles, and images | Event, ProfileManager, ImageService |
+| Revoke organizer privileges | ProfileManager |
+
 
 ---
+
 ## WaitingListManager
 | Responsibilities | Collaborators |
 | --- | --- |
