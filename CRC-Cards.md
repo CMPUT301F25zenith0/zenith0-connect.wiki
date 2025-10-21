@@ -1,8 +1,16 @@
-## Event
+## Event Card
+
 
 | Responsibilities | Collaborators |
-|-----------------|---------------|
-| Maintain information about the event, ability to get and set the information | WaitingListManager, Entrant, Organizer, QRManager, DisplayActivity, QRCodeActivity |
+| --- | --- |
+| Maintain event details (name, description, time/place, capacity, poster ref, QR token, organizer) | Organizer, QRManager, ImageService |
+| Manage registration period (open/close) | Organizer, WaitingListManager |
+| Track capacity (remaining spots / full) | WaitingListManager |
+| Enforce optional waitlist size limit | WaitingListManager |
+
+
+---
+
 
 ## Entrant
 
