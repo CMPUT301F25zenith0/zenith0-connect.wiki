@@ -1,4 +1,4 @@
-[⬅️Back](../architecture/architecture-main.md)
+[⬅️Back](architecture-main)
 ## Event Card
 
 

@@ -1,4 +1,4 @@
-[⬅️Back](../UI-design/ui-main.md)
+[⬅️Back](ui-main)
 # 🎨 Design Decisions
 
 This document explains the **key visual and interaction design choices** made for the Zenith-Connect application.  

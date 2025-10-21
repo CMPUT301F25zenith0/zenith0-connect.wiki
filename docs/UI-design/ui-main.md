@@ -1,4 +1,4 @@
-[⬅️Back](../../Connect-Docs.md)
+[⬅️Back](Connect-Docs)
 # 🎨 UI / UX Design Overview
 
 Welcome to the **UI Design** section of the documentation.  
@@ -44,12 +44,12 @@ The design aims to provide an intuitive experience that supports the core featur
 This section contains high-fidelity and low-fidelity mockups representing the main screens of the application.
 
 📄 **View Mockups / Designs:**  
-➡️ [UI Mockups](ui-mockups.md) *(To be created)*
+➡️ [UI Mockups](https://drive.google.com/file/d/1EJiQ0dVKBXYmTHBor7x-1Lf2I9jdxFeM/view?usp=drive_link)
 
-➡️ [UI Designs](ui-designs.md) *(To be created)*
+➡️ [UI Designs](https://www.figma.com/design/mhHKO6VMWJjie2viA3m7rc/App-UI?node-id=0-1&t=ZvJWi04sCoDymUa7-1)
 
 
-Include: ➡️[CLICK HERE](ui-ideas.md)
+Include: ➡️[CLICK HERE](ui-ideas)
 - Color palette
 - Typography
 - Iconography

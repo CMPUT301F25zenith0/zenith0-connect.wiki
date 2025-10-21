@@ -1,4 +1,4 @@
-[⬅️Back](../../Connect-Docs.md)
+[⬅️Back](Connect-Docs)
 # 🏗️ System Architecture Overview
 
 Welcome to the **Architecture** documentation for this application.  
@@ -74,7 +74,7 @@ Include:
 Class–Responsibility–Collaborator (CRC) cards define the roles of classes and their relationships.
 
 📄 **View CRC Cards:**  
-➡️ [CRC Cards](./crc.md)
+➡️ [CRC Cards](crc)
 
 ---
 

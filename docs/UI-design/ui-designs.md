@@ -1,4 +1,4 @@
-[⬅️Back](../UI-design/ui-main.md)
+[⬅️Back](ui-main)
 # Final UI Designs
 
 ## Overview

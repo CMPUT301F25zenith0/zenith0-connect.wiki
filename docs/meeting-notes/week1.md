@@ -1,4 +1,4 @@
-[⬅️Back](../meetings.md)
+[⬅️Back](meetings)
 # 📝 Weekly Meeting Notes — Week 1
 
 **Date:** 2025-09-16  

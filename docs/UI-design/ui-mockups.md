@@ -1,4 +1,4 @@
-[⬅️Back](../UI-design/ui-main.md)
+[⬅️Back](ui-main)
 # 🖼️ UI Mockups
 
 This page contains **rough interface mockups** illustrating where key UI elements (buttons, text, input fields, logos, etc.) are placed and how they will be used.
@@ -66,7 +66,7 @@ Showcases placement of:
 ## 🧾 Notes for Review
 
 - These mockups focus on **structure**, not color or typography. ➡️[Colour/Typography](ui-ideas.md)
-- Final design decisions will be reflected in the [Design](./ui-designs.md).
+- Final design decisions will be reflected in the [Design](ui-designs).
 - Feedback on spacing, placement, and usability is welcome before refining visuals.
 
 ---

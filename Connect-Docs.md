@@ -28,9 +28,9 @@
 |----------|-------------|
 | [🛠 Setup Guide] | Installation, dependencies, and local run instructions |
 | [🎨 UI Design](ui-main) | Screens, color palettes, and navigation flow |
-| [⚙️ Architecture](/docs/architecture/architecture-main.md) | Backend design, database schema, and flow |
+| [⚙️ Architecture](architecture-main) | Backend design, database schema, and flow |
 | [📱 API Reference] | Endpoints, request/response examples |
 | [💡 Feature Roadmap] | Upcoming releases and improvements |
-| [🧑‍💻 Contributing](docs/contributing.md) | Guidelines for developers |
+| [🧑‍💻 Contributing](contributing) | Guidelines for developers |
  <!-- Need to use forward slashes for github functionality -- Backward only works locally -->
 ---
