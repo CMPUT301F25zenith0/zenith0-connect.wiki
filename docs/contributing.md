@@ -23,8 +23,7 @@ This page outlines the individual contributions made by each team member and lin
 
 **Contributions:**
 - Created and finalized CRC cards
-- Designed the final UI in figma using the chosen color palette
-- 
+- Designed the final UI in figma using the chosen color palette.
 
 ---
 
