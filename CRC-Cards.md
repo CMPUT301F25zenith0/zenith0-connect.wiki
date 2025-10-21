@@ -64,3 +64,12 @@
 
 ---
 
+## NotificationManager
+| Responsibilities | Collaborators |
+| --- | --- |
+| Send notifications (win/lose, broadcasts) | Entrant, Organizer |
+| Handle opt-in/opt-out preferences | Entrant |
+| Notify groups (waiting, invited, cancelled) | Organizer, LotterySystem |
+| Log notification history | AuditLogger |
+
+---
