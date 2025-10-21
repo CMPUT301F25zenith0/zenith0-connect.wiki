@@ -36,15 +36,14 @@
 
 ---
 ## Administrator
-
 | Responsibilities | Collaborators |
-|-----------------|---------------|
-| Manage and moderate events, users, and organizers | Event, ProfileManager, NotificationManager |
-| Remove inappropriate content (events, posters, profiles) | Event, ProfileManager, NotificationManager |
-| Review logs of notifications and activities | Event, ProfileManager, NotificationManager |
-| Revoke organizer privileges | Event, ProfileManager, NotificationManager |
+| --- | --- |
+| Add or remove entrants from waiting lists | Event, Entrant |
+| Track waiting list counts per event | Event |
+| Enforce event rules (registration open, waitlist limit) | Event |
+| Provide entrants to the lottery system for selection | LotterySystem |
 
-
+---
 ## WaitingListManager
 
 | Responsibilities | Collaborators |
