@@ -91,3 +91,46 @@
 
 ---
 
+## GeoLocationService
+| Responsibilities | Collaborators |
+| --- | --- |
+| Capture entrant location at join time | Entrant, Event |
+| Show map of join locations to organizers | Organizer, Event |
+| Enforce geo requirement when enabled | Event, WaitingListManager |
+
+---
+
+## AuditLogger
+| Responsibilities | Collaborators |
+| --- | --- |
+| Record system actions (notifications, draws, deletions) | NotificationManager, LotterySystem, Administrator |
+| Provide admin review of logs | Administrator |
+
+---
+
+## Invitation
+| Responsibilities | Collaborators |
+| --- | --- |
+| Represent an invitation to join an event | Entrant, Event |
+| Accept or decline invitation | Entrant |
+| Track status (PENDING, ACCEPTED, DECLINED, EXPIRED, CANCELLED) | LotterySystem |
+| Trigger enrollment on accept | Enrollment |
+
+---
+
+## Enrollment
+| Responsibilities | Collaborators |
+| --- | --- |
+| Keep final list of accepted participants | Event, Invitation |
+| Allow organizer to cancel enrollment | Organizer |
+| Provide data for CSV export | CSVExporter |
+
+---
+
+## CSVExporter
+| Responsibilities | Collaborators |
+| --- | --- |
+| Export final enrolled list to CSV | Organizer, Enrollment |
+
+---
+
