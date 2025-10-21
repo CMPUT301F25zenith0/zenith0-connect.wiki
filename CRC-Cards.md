@@ -1,43 +1,34 @@
 ## Event
 
 | Responsibilities | Collaborators |
-| --- | --- |
-| Maintain event details (name, description, time/place, capacity, poster ref, QR token, organizer) | Organizer, QRManager, ImageService |
-| Manage registration period (open/close) | Organizer, WaitingListManager |
-| Track capacity (remaining spots / full) | WaitingListManager |
-| Enforce optional waitlist size limit | WaitingListManager |
+|-----------------|---------------|
+| Maintain information about the event, ability to get and set the information | WaitingListManager, Entrant, Organizer, QRManager, DisplayActivity, QRCodeActivity |
 
 ## Entrant
 
 | Responsibilities | Collaborators |
-| --- | --- |
-| Maintain personal information (profile data) | ProfileManager |
-| Join/unjoin waiting lists | WaitingListManager, Event |
-| Receive and respond to notifications (accept/decline invitations) | NotificationManager, Invitation |
-| View event history (past registrations and outcomes) | ProfileManager |
-
+|-----------------|---------------|
+| Maintain personal information, ability to join/unjoin waiting lists, update profile, receive notifications | Event, ProfileManager, NotificationManager, WaitingListManager |
 
 ## Organizer
 
 | Responsibilities | Collaborators |
-| --- | --- |
-| Create and manage events | Event, QRManager |
-| Set registration period and capacity | Event |
-| Upload and update event posters | ImageService |
-| Manage entrant lists (waiting, invited, cancelled) | WaitingListManager, Invitation |
-| Trigger lottery draws and replacements (not perform directly) | LotterySystem |
-| Send notifications to entrants | NotificationManager |
-| Export final list of participants (CSV) | CSVExporter |
-
+|-----------------|---------------|
+| Create and manage events | Event, NotificationManager, WaitingListManager, QRManager |
+| Set registration period and capacity | Event, NotificationManager, WaitingListManager, QRManager |
+| Upload and update event posters | Event, NotificationManager, WaitingListManager, QRManager |
+| Manage entrant lists (waiting, invited, cancelled) | Event, NotificationManager, WaitingListManager, QRManager |
+| Send notifications to entrants | Event, NotificationManager, WaitingListManager, QRManager |
+| Perform lottery draw and replacements | Event, NotificationManager, WaitingListManager, QRManager |
 
 ## Administrator
 
 | Responsibilities | Collaborators |
-| --- | --- |
-| Add or remove entrants from waiting lists | Event, Entrant |
-| Track waiting list counts per event | Event |
-| Enforce event rules (registration open, waitlist limit) | Event |
-| Provide entrants to the lottery system for selection | LotterySystem |
+|-----------------|---------------|
+| Manage and moderate events, users, and organizers | Event, ProfileManager, NotificationManager |
+| Remove inappropriate content (events, posters, profiles) | Event, ProfileManager, NotificationManager |
+| Review logs of notifications and activities | Event, ProfileManager, NotificationManager |
+| Revoke organizer privileges | Event, ProfileManager, NotificationManager |
 
 
 ## WaitingListManager
@@ -52,99 +43,47 @@
 ## ProfileManager
 
 | Responsibilities | Collaborators |
-| --- | --- |
+|-----------------|---------------|
 | Handle onboarding and profile updates | Entrant, Organizer, Administrator |
-| Store entrant, organizer, and admin personal info | Entrant, Organizer, Administrator |
-| Delete profiles and related data on request | Entrant, Administrator |
-| Manage device-based identity (create/verify device ID) | DeviceIdAuth |
-| Support admin-initiated account removals | Administrator |
+| Store entrant and organizer personal info | Entrant, Organizer, Administrator |
+| Delete profiles and related data when requested | Entrant, Organizer, Administrator |
+| Interface with admin for account removals | Entrant, Organizer, Administrator |
 
 ## NotificationManager
 
 | Responsibilities | Collaborators |
-| --- | --- |
-| Send notifications (win/lose, broadcasts) | Entrant, Organizer, Admin |
-| Handle opt-in/opt-out preferences | Entrant |
-| Notify groups (waiting, invited, cancelled) | Organizer, LotterySystem|
-| Log notification history | AuditLogger |
-
+|-----------------|---------------|
+| Send push/email notifications to entrants and organizers | Entrant, Organizer, Administrator |
+| Handle opt-in/opt-out preferences| Entrant, Organizer, Administrator |
+| Log notification history for admin review | Entrant, Organizer, Administrator |
 
 ## QRManager
 
-
-
 | Responsibilities | Collaborators |
-| --- | --- |
-| Generate QR code and token for event | Event, Organizer |
-| Resolve scanned QR to event details (deep link) | Event |
+|-----------------|---------------|
+| Generate and store QR codes for event promotion | Event, Organizer |
+| Enable deep linking to event detail pages via scan | Event, Organizer |
 
 ## LotterySystem
 
 | Responsibilities | Collaborators |
-| --- | --- |
-| Randomly select entrants from waiting list | WaitingListManager |
-| Create invitations for selected entrants | Invitation |
-| Run replacement draws when declined/cancelled | Invitation |
-| Provide lottery policy/criteria text | Event |
-| Record draw results in logs | AuditLogger |
+|-----------------|---------------|
+| Randomly select entrants from waiting lists | WaitingListManager, NotificationManager, Event |
+| Manage re-selection if users decline or fail to respond | WaitingListManager, NotificationManager, Event |
+| Apply event-specific lottery rules | WaitingListManager, NotificationManager, Event |
 
 
 ## GeoLocationService
 
 | Responsibilities | Collaborators |
-| --- | --- |
-| Capture entrant location at join time | Entrant, Event |
-| Show map of join locations to organizers | Organizer, Event |
-| Enforce geo requirement when enabled | Event, WaitingListManager |
+|-----------------|---------------|
+| Track entrant geolocation during event sign-up | Entrant, Organizer, Event |
+| Provide map-based view for organizers | Entrant, Organizer, Event |
+| Allow organizers to enable/disable location tracking | Entrant, Organizer, Event |
 
 ## AuditLogger
 
-
 | Responsibilities | Collaborators |
-| --- | --- |
-| Record system actions (notifications, draws, deletions) | NotificationManager, LotterySystem, Administrator |
-| Provide admin review of logs | Administrator |
-
-## Invitation
-
-
-| Responsibilities | Collaborators |
-| --- | --- |
-| Represent an invitation to join an event | Entrant, Event |
-| Accept or decline invitation | Entrant |
-| Track status (PENDING, ACCEPTED, DECLINED, EXPIRED, CANCELLED) | LotterySystem |
-| Trigger enrollment on accept | Enrollment |
-
-## Enrollment
-
-
-| Responsibilities | Collaborators |
-| --- | --- |
-| Keep final list of accepted participants | Event, Invitation |
-| Allow organizer to cancel enrollment | Organizer |
-| Provide data for CSV export | CSVExporter |
-
-## CSVExporter
-
-
-| Responsibilities | Collaborators |
-| --- | --- |
-| Export final enrolled list to CSV | Organizer, Enrollment |
-
-## DeviceIdAuth
-
-
-| Responsibilities | Collaborators |
-| --- | --- |
-| Identify entrant by device (no username/password) | Entrant, ProfileManager |
-| Prevent duplicate joins by same device for event | WaitingListManager |
-
-## ImageService
-
-
-| Responsibilities | Collaborators |
-| --- | --- |
-| Upload and update event poster image | Organizer, Event |
-| Remove images when required | Administrator |
-| Provide poster URL/reference to Event | Event |
-
+|-----------------|---------------|
+| Record all system-level actions (notifications, deletions, etc.) | Administrator, NotificationManager, ProfileManager |
+| Allow admins to view activity history | Administrator, NotificationManager, ProfileManager |
