@@ -1,3 +1,4 @@
+[⬅️Back](../architecture/architecture-main.md)
 ## Event Card
 
 
@@ -153,3 +154,5 @@
 | Upload and update event poster image | Organizer, Event |
 | Remove images when required | Administrator |
 | Provide poster URL/reference to Event | Event |
+
+_Last updated: [2025-10-21]
