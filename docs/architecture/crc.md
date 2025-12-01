@@ -1,158 +1,165 @@
-[⬅️Back](architecture-main)
-## Event Card
+[⬅️ Back](architecture-main)
 
+## Event
 
 | Responsibilities | Collaborators |
 | --- | --- |
-| Maintain event details (name, description, time/place, capacity, poster ref, QR token, organizer) | Organizer, QRManager, ImageService |
-| Manage registration period (open/close) | Organizer, WaitingListManager |
-| Track capacity (remaining spots / full) | WaitingListManager |
-| Enforce optional waitlist size limit | WaitingListManager |
-
+| Persist event metadata (title, description, schedule, location lat/long, price, images, labels) and registration window. | CreateEvent, EventDetails, OrganizerActivity |
+| Track capacity metrics, waiting-list metadata, draw settings (`draw_capacity`, `draw_completed`, `draw_date`, `selected_count`). | LotteryManager, ManageDrawActivity, WaitingListEntry |
+| Store geolocation requirements & organizer-defined unresponsive hours for enforcement. | EventDetails, LocationHelper |
+| Provide data for entrant maps and CSV exports. | EntrantMapActivity, CsvUtils |
 
 ---
-
 
 ## Entrant
+
 | Responsibilities | Collaborators |
 | --- | --- |
-| Maintain personal information (profile data) | ProfileManager |
-| Join/unjoin waiting lists | WaitingListManager, Event |
-| Receive and respond to notifications (accept/decline invitations) | NotificationManager, Invitation |
-| View event history (past registrations and outcomes) | ProfileManager |
+| Maintain profile info, interests, profile image, remember-me flag, device masking, and active status. | ProfileActivity, UserActivityTracker |
+| Join/leave waiting lists, including geo-verified joins. | EventDetails, LocationHelper |
+| Receive notifications and manage opt-in/out preferences. | NotificationHelper, NotificationListenerService |
+| View history (enrolled/selected/canceled status) via waiting list entries. | WaitingListEntry, ManageDrawActivity |
 
 ---
-
 
 ## Organizer
+
 | Responsibilities | Collaborators |
 | --- | --- |
-| Create and manage events | Event, QRManager |
-| Set registration period and capacity | Event |
-| Upload and update event posters | ImageService |
-| Manage entrant lists (waiting, invited, cancelled) | WaitingListManager, Invitation |
-| Trigger lottery draws and replacements (not perform directly) | LotterySystem |
-| Send notifications to entrants | NotificationManager |
-| Export final list of participants  | CSVExporter |
+| Create/edit events, upload posters, configure draw & geolocation rules. | CreateEvent, ImageService |
+| View/manage events dashboard with filters, launch draw management, and view event details. | OrganizerActivity, ManageDrawActivity, EventDetails |
+| Export enrolled entrants to CSV and open entrant map views. | CsvUtils, EntrantMapActivity |
+| Communicate with entrants (bulk notifications, custom messages). | NotificationHelper, ManageDrawActivity |
 
 ---
-## Administrator Card
 
+## Administrator
 
 | Responsibilities | Collaborators |
 | --- | --- |
-| Manage and moderate events, users, and organizers | Event, ProfileManager |
-| Remove inappropriate content (events, posters, profiles) | ImageService, ProfileManager |
-| Review logs of notifications and activities | AuditLogger |
-| Browse events, profiles, and images | Event, ProfileManager, ImageService |
-| Revoke organizer privileges | ProfileManager |
-
+| Moderate events/users/images: disable accounts, delete associated events/waitlists, and notify affected entrants. | AdminProfileListActivity, NotificationHelper, ImageService |
+| Review notification logs and user reports; resolve or remove content. | AdminNotificationLogActivity, AdminReportActivity, AuditLogger |
+| Browse/search events, profiles, and images in consolidated admin lists. | AdminEventListActivity, AdminImageListActivity, AdminProfileListActivity |
+| Revoke organizer privileges and enforce policy actions. | ProfileActivity, FirebaseFirestore |
+| **Promote/demote users by updating profile role flags (e.g., `isAdmin`, `isOrganizer`) via ProfileManager.** | ProfileManager, FirebaseFirestore |
 
 ---
 
 ## WaitingListManager
+
 | Responsibilities | Collaborators |
 | --- | --- |
-| Add or remove entrants from waiting lists | Event, Entrant |
-| Track waiting list counts per event | Event |
-| Enforce event rules (registration open, waitlist limit) | Event |
-| Provide entrants to the lottery system for selection | LotterySystem |
+| Enforce join rules (registration open, organizer cannot join, waitlist capacity, geo radius). | EventDetails, LocationHelper, Event |
+| Create/update waiting list docs, track entrant statuses (waiting, selected, enrolled, canceled). | WaitingListEntry, FirebaseFirestore |
+| Provide real-time counts and feeds for organizers/draw UI. | ManageDrawActivity, EventDetails |
+| Clean up entries when entrants leave or admins disable accounts. | AdminProfileListActivity, ProfileActivity |
 
 ---
+
 ## ProfileManager
+
 | Responsibilities | Collaborators |
 | --- | --- |
-| Handle onboarding and profile updates | Entrant, Organizer, Administrator |
-| Store entrant, organizer, and admin personal info | Entrant, Organizer, Administrator |
-| Delete profiles and related data on request | Entrant, Administrator |
-| Manage device-based identity (create/verify device ID) | DeviceIdAuth |
-| Support admin-initiated account removals | Administrator |
+| Onboard and update entrant/organizer/admin profiles, interests, and profile images (Base64 conversion). | ProfileActivity, ImageService |
+| Handle admin read-only views and device ID masking. | AdminProfileListActivity |
+| Support full account deletion cascade (events, waiting lists, auth). | ProfileActivity, FirebaseAuth, FirebaseFirestore |
+| Track remember-me/active flags for login flows. | LoginActivity, UserActivityTracker |
+| **Manage role flags on profiles (e.g., `isAdmin`, `isOrganizer`) used to distinguish admins, organizers, and regular entrants at login and in authorization checks.** | FirebaseFirestore, LoginActivity |
+| **Expose admin/organizer role information to UI flows (e.g., showing admin-only screens and organizer dashboards).** | OrganizerActivity, AdminProfileListActivity, MainActivity |
 
 ---
 
 ## NotificationManager
+
 | Responsibilities | Collaborators |
 | --- | --- |
-| Send notifications (win/lose, broadcasts) | Entrant, Organizer |
-| Handle opt-in/opt-out preferences | Entrant |
-| Notify groups (waiting, invited, cancelled) | Organizer, LotterySystem |
-| Log notification history | AuditLogger |
+| Send targeted/bulk notifications (chosen, not chosen, waiting, canceled, custom) respecting opt-out preferences. | NotificationHelper, ManageDrawActivity |
+| Log every outbound notification for audit review. | AuditLogger, `notification_logs` collection |
+| Deliver device notifications via foreground listener and mark them read. | NotificationListenerService, MainActivity |
 
 ---
+
 ## QRManager
+
 | Responsibilities | Collaborators |
 | --- | --- |
-| Generate QR code and token for event | Event, Organizer |
-| Resolve scanned QR to event details (deep link) | Event |
+| Generate QR codes encoding event deep links. | QRGeneration, CreateEvent |
+| Scan/validate QR codes and route entrants to event pages. | QRCodeScanner, EventDetails |
 
 ---
+
 ## LotterySystem
+
 | Responsibilities | Collaborators |
 | --- | --- |
-| Randomly select entrants from waiting list | WaitingListManager |
-| Create invitations for selected entrants | Invitation |
-| Run replacement draws when declined/cancelled | Invitation |
-| Provide lottery policy/criteria text | Event |
-| Record draw results in logs | AuditLogger |
+| Perform automatic and replacement draws, ensuring deduped random selection up to draw capacity. | LotteryManager, WaitingListEntry, Event |
+| Update entrant statuses, selected timestamps, and event draw metadata. | FirebaseFirestore, ManageDrawActivity |
+| Notify selected & waiting entrants and handle unresponsive cancellations/replacements. | NotificationHelper, ManageDrawActivity |
+| Schedule draws once registration closes or via manual trigger. | LotteryScheduler, OrganizerActivity |
 
 ---
 
 ## GeoLocationService
+
 | Responsibilities | Collaborators |
 | --- | --- |
-| Capture entrant location at join time | Entrant, Event |
-| Show map of join locations to organizers | Organizer, Event |
-| Enforce geo requirement when enabled | Event, WaitingListManager |
+| Resolve event coordinates (stored lat/long or geocode) and validate entrant proximity before joining. | EventDetails, LocationHelper |
+| Capture entrant coordinates at join time for geofencing proof. | LocationHelper, WaitingListEntry |
+| Visualize entrant distribution on organizer maps. | EntrantMapActivity, Google Maps API |
 
 ---
 
 ## AuditLogger
+
 | Responsibilities | Collaborators |
 | --- | --- |
-| Record system actions (notifications, draws, deletions) | NotificationManager, LotterySystem, Administrator |
-| Provide admin review of logs | Administrator |
+| Persist notification records (title, body, recipient, timestamp) for admin inspection. | NotificationHelper, `notification_logs` |
+| Provide chronological view for moderators. | AdminNotificationLogActivity |
 
 ---
 
 ## Invitation
+
 | Responsibilities | Collaborators |
 | --- | --- |
-| Represent an invitation to join an event | Entrant, Event |
-| Accept or decline invitation | Entrant |
-| Track status (PENDING, ACCEPTED, DECLINED, EXPIRED, CANCELLED) | LotterySystem |
-| Trigger enrollment on accept | Enrollment |
+| Represent invitation lifecycle via waiting list status transitions (selected → enrolled/canceled). | WaitingListEntry, ManageDrawActivity |
+| Allow entrants to accept/decline directly from notifications. | NotificationActionsHelper, NotificationHelper |
+| Trigger replacement draws when declined/canceled. | LotteryManager, ManageDrawActivity |
 
 ---
 
 ## Enrollment
+
 | Responsibilities | Collaborators |
 | --- | --- |
-| Keep final list of accepted participants | Event, Invitation |
-| Allow organizer to cancel enrollment | Organizer |
-| Provide data for CSV export | CSVExporter |
+| Track final enrolled participants via waiting list entries (status = "enrolled", timestamps). | WaitingListEntry, FirebaseFirestore |
+| Supply data for organizer dashboards and CSV exports. | OrganizerActivity, CsvUtils |
+| Allow organizers/admins to cancel enrollments when needed. | ManageDrawActivity, AdminProfileListActivity |
 
 ---
 
 ## CSVExporter
+
 | Responsibilities | Collaborators |
 | --- | --- |
-| Export final enrolled list to CSV | Organizer, Enrollment |
+| Gather enrolled entrants, enrich with user contact info, and format rows with event metadata. | OrganizerActivity, CsvUtils, WaitingListEntry |
+| Write CSV files to public Downloads with safe filenames and user feedback. | OrganizerActivity, FileOutputStream |
 
 ---
 
 ## DeviceIdAuth
+
 | Responsibilities | Collaborators |
 | --- | --- |
-| Identify entrant by device (no username/password) | Entrant, ProfileManager |
-| Prevent duplicate joins by same device for event | WaitingListManager |
+| Display masked Android device IDs in profile views for transparency. | ProfileActivity, Settings.Secure |
+| (Future) Basis for device-based identity / duplicate-join prevention (not yet enforced). | EventDetails, FirebaseFirestore |
 
 ---
 
 ## ImageService
+
 | Responsibilities | Collaborators |
 | --- | --- |
-| Upload and update event poster image | Organizer, Event |
-| Remove images when required | Administrator |
-| Provide poster URL/reference to Event | Event |
-
-_Last updated: [2025-10-21]
+| Upload/update event posters & profile images (URL or Base64) for creation/editing flows. | CreateEvent, ProfileActivity |
+| Provide previews and maintain image data across the app. | EventDetails, RecyclerView adapters |
+| Allow admins to search, view, and remove event/profile images. | AdminImageListActivity, AdminImageAdapter |
